@@ -6,6 +6,10 @@
 	"routes": [
 		{ "pattern": "rauscher.ai/*", "zone_name": "rauscher.ai" },
 		{ "pattern": "www.rauscher.ai/*", "zone_name": "rauscher.ai" },
+		// Redirect-only hosts (see src/utils/redirects.ts). Custom domains let
+		// deploy create the DNS records and certificates.
+		{ "pattern": "lukr.dev", "custom_domain": true },
+		{ "pattern": "gh.lukr.dev", "custom_domain": true },
 	],
 	"vars": {
 		"EMDASH_SITE_URL": "https://rauscher.ai",
