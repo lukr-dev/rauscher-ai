@@ -5,7 +5,8 @@ import {
 	getTranslations,
 } from "emdash";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
+import { buildPrimaryPersonJsonLd } from "../utils/profile";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import {
 	languages,
@@ -149,6 +150,11 @@ const pageCtx = createPublicPageContext({
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="stylesheet" href="/styles/rich-text.css" />
 		<EmDashHead page={pageCtx} />
+		<script
+			type="application/ld+json"
+			is:inline
+			set:html={safeJsonLdSerialize(buildPrimaryPersonJsonLd())}
+		/>
 		{alternateLinks.map((link) => (
 			<link rel="alternate" hreflang={link.hreflang} href={link.href} />
 		))}
