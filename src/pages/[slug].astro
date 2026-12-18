@@ -6,9 +6,14 @@ import {
 	getSiteSettingsWithCacheHint,
 } from "emdash";
 import { PortableText } from "emdash/ui";
+import { isProfileHost } from "../utils/domains";
 import { localizedHref } from "../utils/i18n";
 import Base from "../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+if (isProfileHost(Astro.url)) {
+	return Astro.rewrite(localizedHref("/404", Astro.currentLocale));
+}
 
 const slug = decodeSlug(Astro.params.slug);
 

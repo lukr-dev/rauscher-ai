@@ -1,10 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import { siteUi, localizedHref } from "../utils/i18n";
+import { isProfileHost, primaryUrl, profilePath } from "../utils/domains";
+import { siteLocale, siteUi, localizedHref } from "../utils/i18n";
 
 Astro.response.status = 404;
-const locale = Astro.currentLocale;
+const locale = siteLocale(Astro.currentLocale);
 const copy = siteUi(locale);
+const profileHost = isProfileHost(Astro.url);
+const homeHref = profileHost ? profilePath(locale) : localizedHref("/", locale);
+const postsHref = profileHost
+	? primaryUrl("/posts", locale)
+	: localizedHref("/posts", locale);
 ---
 
 <Base title={copy.notFound} robots="noindex, follow">
@@ -26,10 +32,10 @@ const copy = siteUi(locale);
 			<h1>{copy.notFound}</h1>
 			<p class="lead">{copy.missingPage}</p>
 			<div class="actions">
-				<a class="button dark" href={localizedHref("/", locale)}>
+				<a class="button dark" href={homeHref}>
 					{copy.backHome} →
 				</a>
-				<a class="button" href={localizedHref("/posts", locale)}>
+				<a class="button" href={postsHref}>
 					{copy.allPosts}
 				</a>
 			</div>

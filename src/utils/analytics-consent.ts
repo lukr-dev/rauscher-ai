@@ -5,6 +5,13 @@ const measurementId = "G-Q3H6FGBQCN";
 const storageKey = "rauscher-policystack-consent-v1";
 const lifetime = 180 * 24 * 60 * 60 * 1000;
 
+const analyticsHosts = [
+	"rauscher.ai",
+	"www.rauscher.ai",
+	"lukas-rauscher.ch",
+	"www.lukas-rauscher.ch",
+];
+
 export function initAnalyticsConsent() {
 	const banner = document.getElementById("cookie-banner");
 	const settings = document.getElementById("cookie-settings");
@@ -16,7 +23,7 @@ export function initAnalyticsConsent() {
 		!accept ||
 		!reject ||
 		location.protocol !== "https:" ||
-		!["rauscher.ai", "www.rauscher.ai"].includes(location.hostname)
+		!analyticsHosts.includes(location.hostname)
 	)
 		return;
 
@@ -39,8 +46,9 @@ export function initAnalyticsConsent() {
 	let started = false;
 
 	function clearAnalyticsCookies() {
+		const rootDomain = location.hostname.replace(/^www\./, "");
 		for (const name of ["_ga", "_ga_Q3H6FGBQCN"]) {
-			for (const domain of ["", location.hostname, "rauscher.ai"]) {
+			for (const domain of new Set(["", location.hostname, rootDomain])) {
 				document.cookie = `${name}=; Max-Age=0; Path=/;${domain ? ` Domain=${domain};` : ""} Secure; SameSite=Lax`;
 			}
 		}
