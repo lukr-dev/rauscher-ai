@@ -114,9 +114,9 @@ Use the HTTPS URL for both the site and CMS setup; passkeys require a secure ori
 
 ## Cloudflare deployment
 
-The Worker entry point, D1 `DB` binding, R2 `MEDIA` binding, and scheduled maintenance handler are configured in `wrangler.jsonc` and `src/worker.ts`. The deployment targets the **Lukas Rauscher** Cloudflare account and serves `https://rauscher.ai` (`www` redirects to the apex) through Worker routes.
+The Worker entry point, D1 `DB` binding, R2 `MEDIA` binding, and scheduled maintenance handler are configured in `wrangler.jsonc` and `src/worker.ts`. The deployment targets the **Lukas Rauscher** Cloudflare account and serves `https://rauscher.ai` (`www` redirects to the apex) through Worker routes, plus a dedicated multilingual personal profile/CV site on `https://lukas-rauscher.ch` (`www` redirects to the apex; deep blog/portfolio routes forward to `rauscher.ai`) and redirect-only hosts (`lukr.dev`, `gh.lukr.dev`) via custom domains.
 
-Merging a `dev` → `main` pull request runs `.github/workflows/deploy.yml`, which tests, builds and deploys the merge commit. To redeploy `main` without a release, run **Deploy production** under GitHub Actions (`gh workflow run deploy.yml`). The workflow needs the repository secret `CLOUDFLARE_API_TOKEN`, created from Cloudflare's **Edit Cloudflare Workers** token template for the Lukas Rauscher account and the `rauscher.ai` zone.
+Merging a `dev` → `main` pull request runs `.github/workflows/deploy.yml`, which tests, builds and deploys the merge commit. To redeploy `main` without a release, run **Deploy production** under GitHub Actions (`gh workflow run deploy.yml`). The workflow needs the repository secret `CLOUDFLARE_API_TOKEN`, created from Cloudflare's **Edit Cloudflare Workers** token template for the Lukas Rauscher account and the `rauscher.ai`, `lukas-rauscher.ch`, and `lukr.dev` zones.
 
 Runtime configuration lives on the Worker, not in GitHub: the `EMDASH_SITE_URL` variable (in `wrangler.jsonc`) and the `EMDASH_ENCRYPTION_KEY` and `PLUNK_SECRET_KEY` secrets (`npx wrangler secret put <NAME>`). Keep the encryption key stable: changing it prevents existing encrypted values from being read. For an emergency deployment from a clean `main` checkout, authenticate Wrangler and run `PUBLIC_ANALYTICS_ENABLED=true npm run deploy`.
 

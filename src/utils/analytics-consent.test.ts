@@ -223,6 +223,12 @@ test("non-production hosts and HTTP cannot load analytics even with saved consen
 		setup(t, { hostname: "www.rauscher.ai", stored: saved("accepted") }).scripts.length,
 		1,
 	);
+	const profilePage = setup(t, { hostname: "lukas-rauscher.ch", stored: saved("accepted") });
+	assert.equal(profilePage.scripts.length, 1);
+	profilePage.elements["cookie-reject"].click();
+	assert.ok(
+		profilePage.deletedCookies.some((value) => value.includes("Domain=lukas-rauscher.ch;")),
+	);
 });
 
 test("PolicyStack propagates rejection records from another tab", async (t) => {
